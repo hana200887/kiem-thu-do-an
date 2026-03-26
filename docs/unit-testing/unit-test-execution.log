@@ -1,0 +1,12 @@
+
+> @canvas-llm/api@0.0.1 test
+> jest flow.service.spec.ts flow-version.service.spec.ts
+
+PASS src/flow/flow-version.service.spec.ts
+PASS src/flow/flow.service.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        3.57 s, estimated 5 s
+Ran all test suites matching /flow.service.spec.ts|flow-version.service.spec.ts/i.

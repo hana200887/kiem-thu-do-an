@@ -1,0 +1,15 @@
+PASS src/flow/flow-version.service.spec.ts
+PASS src/flow/flow.service.spec.ts
+-------------------------|---------|----------|---------|---------|---------------------------------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                 
+-------------------------|---------|----------|---------|---------|---------------------------------------------------
+All files                |   66.47 |    40.22 |   71.42 |   66.45 |                                                   
+ flow-version.service.ts |   55.55 |    29.78 |    64.7 |    55.1 | 37,90-108,138,142,182,186,193,294,306-308,339-410 
+ flow.service.ts         |   84.61 |     52.5 |   81.81 |   84.12 | 37,111-113,136-138,165-169,184,188                
+-------------------------|---------|----------|---------|---------|---------------------------------------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        3.849 s
+Ran all test suites matching /flow.service.spec.ts|flow-version.service.spec.ts/i.

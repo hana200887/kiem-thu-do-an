@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: canvas_llm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: https://api.lllab.space/api
+        NEXT_PUBLIC_WS_URL: wss://api.lllab.space
+        FRONTEND_URL: https://canvas.lllab.space
+      network: host
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - "3001:3001"
+    env_file:
+      - apps/api/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/canvas_llm
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      FRONTEND_URL: https://canvas.lllab.space
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+      NEXT_PUBLIC_API_URL: https://api.lllab.space/api
+      NEXT_PUBLIC_WS_URL: wss://api.lllab.space
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: https://api.lllab.space/api
+        NEXT_PUBLIC_WS_URL: wss://api.lllab.space
+      network: host
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: https://api.lllab.space/api
+      NEXT_PUBLIC_WS_URL: wss://api.lllab.space
+      NEXT_TELEMETRY_DISABLED: 1
+volumes:
+  postgres_data:
+  redis_data:
