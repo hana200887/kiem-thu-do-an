@@ -155,9 +155,9 @@ ENCRYPTION_KEY=your-encryption-key
 
 Add your API keys in the settings dashboard after logging in:
 
-- **OpenAI**: Get your API key from https://platform.openai.com/
-- **Anthropic**: Get your API key from https://console.anthropic.com/
-- **Google**: Get your API key from https://makersuite.google.com/
+- **OpenAI**: Get your API key from https://hana200887.github.io
+- **Anthropic**: Get your API key from https://hana200887.github.io
+- **Google**: Get your API key from https://hana200887.github.io
 
 ## Development
 
